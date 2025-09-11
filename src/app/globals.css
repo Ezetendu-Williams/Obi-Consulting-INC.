@@ -153,6 +153,28 @@
   body {
     @apply bg-background text-foreground;
   }
+
+        .custom-shape-divider-top-1755553519 {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          overflow: hidden;
+          line-height: 0;
+        }
+        
+        .custom-shape-divider-top-1755553519 svg {
+          border-radius: 14px;
+          position: relative;
+          display: block;
+          width: calc(100% + 1.3px);
+          height: 197px;
+        }
+    
+        .custom-shape-divider-top-1755553519 .shape-fill {
+          fill: var(--primary);
+          opacity: 0.75;
+        }
 }
 
 @layer utilities {

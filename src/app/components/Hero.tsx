@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import useTransition from "@/hooks/use-transition";
 import Image from "next/image";
+import { FaRegClock } from "react-icons/fa";
 
 export default function Hero() {
   const { handleClick } = useTransition();
@@ -62,7 +63,7 @@ export default function Hero() {
 
       {/* Content */}
       <motion.div
-        className="relative z-10 text-center text-white px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto"
+        className="relative z-10 text-center text-white px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto flex flex-col items-center justify-center"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -83,11 +84,19 @@ export default function Hero() {
           solutions that drive growth and efficiency.
         </motion.p>
 
+        <motion.div
+          variants={itemVariants}
+          className="flex items-center gap-4 mx-auto font-space-grotesk"
+        >
+          <FaRegClock />
+          <span>Mon-Fri: 9AM - 6PM (EST)</span>
+        </motion.div>
+
         <motion.div variants={itemVariants}>
           <Link
             href="/appointments"
             onClick={(e) => handleClick(e, "/appointments")}
-            className="inline-flex items-center px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl font-space-grotesk"
+            className="inline-flex items-center px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl font-space-grotesk mt-3"
           >
             Book an Appointment
             <svg

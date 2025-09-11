@@ -20,7 +20,6 @@ export default function BookSessionNewsletter() {
     if (email.trim()) {
       setShowModal(true);
       setEmail("");
-      // Auto-close modal after 3 seconds
       setTimeout(() => setShowModal(false), 3000);
     }
   };
@@ -43,7 +42,7 @@ export default function BookSessionNewsletter() {
                 className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 ${
                   activeTab === "appointment"
                     ? "bg-primary text-primary-foreground shadow-lg"
-                    : "text-white hover:text-foreground"
+                    : "text-foreground"
                 }`}
               >
                 <Calendar className="w-4 h-4 hidden sm:block" />
@@ -54,7 +53,7 @@ export default function BookSessionNewsletter() {
                 className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 ${
                   activeTab === "newsletter"
                     ? "bg-primary text-primary-foreground shadow-lg"
-                    : "text-white hover:text-foreground"
+                    : "text-foreground"
                 }`}
               >
                 <Mail className="w-4 h-4 hidden sm:block" />

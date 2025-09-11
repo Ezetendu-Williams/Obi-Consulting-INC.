@@ -1,11 +1,11 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
-import FeaturesSection from "@/components/FeaturesSection";
-import RecentProjectsSection from "@/components/RecentProjectsSection";
-import BookSessionNewsletter from "@/components/BookSessionNewsletter";
-import TestimonialSlider from "@/components/TestimonialSlider";
-import Footer from "@/components/Footer";
+import Navigation from "@/app/components/Navigation";
+import Hero from "@/app/components/Hero";
+import AboutSection from "@/app/components/AboutSection";
+import FeaturesSection from "@/app/components/FeaturesSection";
+import RecentProjectsSection from "@/app/components/RecentProjectsSection";
+import BookSessionNewsletter from "@/app/components/BookSessionNewsletter";
+import TestimonialSlider from "@/app/components/TestimonialSlider";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (

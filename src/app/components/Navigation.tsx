@@ -60,7 +60,7 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const { handleClick } = useTransition();
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -70,7 +70,17 @@ export default function Navigation() {
   };
 
   const handleThemeChange = (themeValue: string) => {
-    setTheme(themeValue);
+    const isDarkChoice = themeValue.startsWith("dark-");
+    const baseMode = isDarkChoice ? "dark" : "light";
+    if (typeof window !== 'undefined') {
+      // Persist selection globally and per-mode so mode and color are independent
+      window.localStorage.setItem('theme-variant', themeValue);
+      window.localStorage.setItem(`theme-variant-${baseMode}`, themeValue);
+      // Broadcast a custom event so listeners update immediately
+      window.dispatchEvent(new Event('theme-variant-changed'));
+    }
+    // Switch base mode only if needed; keeps mode/color independent
+    setTheme(baseMode);
     setIsThemeDropdownOpen(false);
   };
 
@@ -111,7 +121,7 @@ export default function Navigation() {
     visible: { opacity: 1, y: 0 },
   };
 
-  console.log(theme);
+  console.log(theme, resolvedTheme);
   
 
   return (
@@ -128,10 +138,10 @@ export default function Navigation() {
             <Link href="/" onClick={(e) => handleClick(e, "/")}>
               <Image
                 src="/logo.png"
-                alt="Obi Consulting Inc"
+                alt="Obi Consulting Inc Logo"
                 width={120}
                 height={40}
-                className="h-8 w-auto"
+                className="w-[40px]"
               />
             </Link>
           </motion.div>

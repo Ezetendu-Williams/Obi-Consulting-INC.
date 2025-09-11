@@ -44,16 +44,12 @@ export default function RootLayout({
           className={`w-screen min-h-screen overflow-x-hidden ${outfit.variable} ${poppins.variable} ${spaceGrotesk.variable} antialiased`}
         >
           <AppContextProvider>
-            <AntProvider>
-              <ThemeProvider
-                attribute="class"
-                defaultTheme="system"
-                enableSystem
-              >
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+              <AntProvider>
                 <AntdRegistry>{children}</AntdRegistry>
                 <ToastContainer />
-              </ThemeProvider>
-            </AntProvider>
+              </AntProvider>
+            </ThemeProvider>
           </AppContextProvider>
         </body>
       </html>
